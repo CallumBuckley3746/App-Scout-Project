@@ -1,0 +1,11 @@
+# Opt-in local browser QA; reuses only the isolated test services.
+services:
+  tests:
+    ports: ["127.0.0.1:8765:8000"]
+    networks: [test-only, ui-browser]
+    environment:
+      DEPLOYMENT_MODE: local
+      DEMO_SIMULATION_ENABLED: "true"
+    command: [uvicorn, appscout.main:app, --host, 0.0.0.0, --port, "8000"]
+networks:
+  ui-browser:

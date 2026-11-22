@@ -1,0 +1,6 @@
+# Explicit local demonstration mode; no automatic migrations or generated catalog data.
+services:
+  api:
+    environment:
+      DEPLOYMENT_MODE: local
+      DEMO_SIMULATION_ENABLED: "true"

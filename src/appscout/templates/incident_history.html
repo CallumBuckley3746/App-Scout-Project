@@ -1,0 +1,33 @@
+{% extends "base.html" %}
+{% block title %}Incident history · {{ service.name }}{% endblock %}
+{% block body %}
+  <p class="back"><a href="/services/{{ service.slug }}">Back to {{ service.name }}</a></p>
+  <h1>{{ service.name }} incident history</h1>
+  <p aria-label="Filter incidents">
+    {% for value, label in [('all', 'All'), ('active', 'Active'), ('resolved', 'Resolved')] %}
+      {% if not loop.first %} · {% endif %}
+      {% if state == value %}<strong aria-current="true">{{ label }}</strong>
+      {% else %}<a href="?state={{ value }}">{{ label }}</a>{% endif %}
+    {% endfor %}
+  </p>
+  {% if incidents %}
+    <ul class="list">
+      {% for item in incidents %}
+        <li>
+          <strong>{{ item.title }}</strong>
+          <span class="pill">{{ item.status | status_label }}</span>
+          <span>{{ item.source | source_label }} · opened {{ item.opened_at | when }}</span>
+          {% if item.resolved_at %}<span>Resolved · {{ item.resolved_at | when }}</span>
+          {% else %}<span>Active</span>{% endif %}
+        </li>
+      {% endfor %}
+    </ul>
+    <p>
+      {% if number > 1 %}<a rel="prev" href="?state={{ state }}&amp;page={{ number - 1 }}">Previous</a> · {% endif %}
+      Page {{ number }}
+      {% if has_next %} · <a rel="next" href="?state={{ state }}&amp;page={{ number + 1 }}">Next</a>{% endif %}
+    </p>
+  {% else %}
+    <p class="empty">No incidents match this filter.</p>
+  {% endif %}
+{% endblock %}
