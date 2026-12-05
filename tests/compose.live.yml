@@ -1,0 +1,7 @@
+# Opt-in outbound access for the manual real-HTTPS smoke only.
+# PostgreSQL remain on test-only; no host ports or production networks.
+services:
+  tests:
+    networks: [test-only, smoke-egress]
+networks:
+  smoke-egress:
