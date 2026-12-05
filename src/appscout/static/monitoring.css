@@ -1,0 +1,6 @@
+#monitoring-notice { position: fixed; bottom: 1rem; right: 1rem; z-index: 100;
+  max-width: min(28rem, calc(100vw - 2rem)); background: #fffdf8; color: #1d1916;
+  border: 1px solid #e3d9cc; box-shadow: 0 4px 20px #0002; padding: .8rem 1rem;
+  border-radius: 12px; }
+#monitoring-notice:empty { display: none; }
+.monitoring-connection { color: #6d645c; font-size: .85rem; }
